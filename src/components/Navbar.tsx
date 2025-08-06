@@ -4,7 +4,7 @@ import { NavModal } from "@/components/NavModal";
 
 function Navbar() {
   return (
-    <nav className="border-b text-md font-[family-name:var(--font-geist-mono)]  ">
+    <nav className="border-b text-md font-[family-name:var(--oswald)]">
       <div className="py-4 sm:p-4 flex justify-between items-center mx-[1.5rem] sm:mx-[2rem] lg:mx-[4rem]">
         <div>
           <p>Vivek Sham</p>
@@ -21,18 +21,26 @@ function Navbar() {
             </li>
             <li>
               <Link
-                href="/projects"
-                className="hover:text-muted-foreground transition-all"
-              >
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/about"
                 className="hover:text-muted-foreground transition-all"
               >
                 About
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/qualifications"
+                className="hover:text-muted-foreground transition-all"
+              >
+                Qualifications
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/projects"
+                className="hover:text-muted-foreground transition-all"
+              >
+                Projects
               </Link>
             </li>
           </ul>

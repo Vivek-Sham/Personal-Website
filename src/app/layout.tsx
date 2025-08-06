@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sora, Geist_Mono } from "next/font/google";
+import { Oswald, Open_Sans } from "next/font/google";
 import "./globals.css";
 //Analytics
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -11,16 +11,16 @@ import { ModalProvider } from "@/components/ui/animated-modal";
 import Footer from "@/components/Footer";
 //Dark mode
 import { ThemeProvider } from "@/components/theme/ThemeProviders";
-//Fonts =====
-//Sora font
-const soraFont = Sora({
+// === Fonts ===
+// Oswald for headings
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-sora",
+  variable: "--oswald",
 });
-// Geist Mono
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Open Sans for body text
+const openSans = Open_Sans({
   subsets: ["latin"],
+  variable: "--open-sans",
 });
 //Metadata
 export const metadata: Metadata = {
@@ -34,10 +34,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${soraFont.variable} ${geistMono.variable} antialiased font-[family-name:var(--font-geist-mono)] relative`}
-      >
+    <html
+      lang="en"
+      className={`${oswald.variable} ${openSans.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="font-mono relative flex flex-col min-h-screen">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
