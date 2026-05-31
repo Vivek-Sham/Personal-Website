@@ -1,32 +1,40 @@
+// ─── Footer ───────────────────────────────────────────────────────
+// Minimal footer with copyright and social icon links.
+
 import { SocialLinks } from "@/data/socials";
 
-function Footer() {
+export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t">
-      <div className="border-x p-4 flex flex-col sm:flex-row items-center justify-between gap-4 mx-[1.5rem] sm:mx-[2rem] lg:mx-[4rem]">
-        <p className="text-center text-sm/relaxed order-2 sm:order-1">
-          <span className="px-[.2rem]">©</span>
-          {new Date().getFullYear()}
-          <span className="px-[.2rem]">•</span>Vivek Sham
+    <footer className="border-t mt-24">
+      <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-6">
+        {/* Copyright */}
+        <p className="text-sm text-muted-foreground order-2 sm:order-1">
+          &copy; {year} Vivek Sham
         </p>
-        <div className="flex flex-row items-center justify-center  gap-[.75rem] order-1 sm:order-2">
+
+        {/* Social icons */}
+        <div className="flex items-center gap-4 order-1 sm:order-2">
           {SocialLinks.map((link) => {
-            const IconComponent = link.icon;
+            const Icon = link.icon;
+            const href =
+              link.name === "Email"
+                ? `mailto:${(link.url as string[]).join("")}`
+                : Array.isArray(link.url)
+                ? link.url.join("")
+                : (link.url as string);
+
             return (
               <a
                 key={link.id}
-                href={
-                  link.name === "Email"
-                    ? `mailto:${link.url[0]}@${link.url[1]}.${link.url[2]}`
-                    : Array.isArray(link.url)
-                    ? link.url.join("")
-                    : link.url
-                }
-                target="_blank"
+                href={href}
+                target={link.name === "Email" ? undefined : "_blank"}
                 rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 <span className="sr-only">{link.name}</span>
-                <IconComponent className="h-[1.5rem] w-[1.5rem] transition-all hover:text-primary text-muted-foreground" />
+                <Icon className="h-5 w-5" />
               </a>
             );
           })}
@@ -35,5 +43,3 @@ function Footer() {
     </footer>
   );
 }
-
-export default Footer;

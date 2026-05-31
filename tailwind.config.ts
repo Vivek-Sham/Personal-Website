@@ -15,8 +15,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        geistSans: ["var(--font-geist-sans)", "Geist Sans", "sans-serif"],
-        geistMono: ["var(--font-geist-mono)", "Geist Mono", "monospace"],
+        // sans = Inter — primary body / UI font
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        // mono = Geist Mono — code, labels, and accent text
+        mono: ["var(--font-mono)", "Geist Mono", "monospace"],
       },
       colors: {
         background: "hsl(var(--background))",

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Sora, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -9,24 +9,37 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 import { ThemeProvider } from "@/components/theme/ThemeProviders";
-import { ModalProvider } from "@/components/ui/animated-modal";
-import ScrollProgressBar from "@/components/ui/scroll-progress-bar";
-import { BackgroundBeams } from "@/components/ui/background-beams";
 
-const soraFont = Sora({
+/* ─── Fonts ─────────────────────────────────────────────────────── */
+
+// Body / UI font — clean sans-serif
+const interFont = Inter({
   subsets: ["latin"],
-  variable: "--font-sora",
+  variable: "--font-inter",
 });
 
+// Code / accent font — monospace for name and labels
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
+  variable: "--font-mono",
 });
+
+/* ─── Metadata ──────────────────────────────────────────────────── */
 
 export const metadata: Metadata = {
   title: "Vivek Sham",
-  description: "Vivek's Portfolio",
+  description:
+    "Software developer focused on web development, full-stack engineering, and AI technologies.",
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0d" },
+  ],
+};
+
+/* ─── Root Layout ───────────────────────────────────────────────── */
 
 export default function RootLayout({
   children,
@@ -34,9 +47,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="bg-background"
+    >
       <body
-        className={`${soraFont.variable} ${geistMono.variable} antialiased font-[family-name:var(--font-geist-mono)] relative`}
+        className={`${interFont.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"
@@ -44,14 +61,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ModalProvider>
-            <Navbar />
-            {children}
-            <Footer />
-          </ModalProvider>
+          <Navbar />
+          {children}
+          <Footer />
         </ThemeProvider>
-        <ScrollProgressBar type="bar" strokeSize={0.5} />
-        <BackgroundBeams />
         <UmamiAnalytics />
         <SpeedInsights />
       </body>
