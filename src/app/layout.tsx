@@ -4,6 +4,9 @@ import "./globals.css";
 //Analytics
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { UmamiAnalytics } from "@/components/UmamiAnalytics";
+// Custom Cursor
+import { CursorProvider } from "@/components/mouse/CursorContext";
+
 //Navbar
 import Navbar from "@/components/Navbar";
 import { ModalProvider } from "@/components/ui/animated-modal";
@@ -46,11 +49,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ModalProvider>
-            <Navbar />
-            {children}
-            <Footer />
-          </ModalProvider>
+          <CursorProvider>
+            <ModalProvider>
+              <Navbar />
+              {children}
+              <Footer />
+            </ModalProvider>
+          </CursorProvider>
         </ThemeProvider>
         <UmamiAnalytics />
         <SpeedInsights />

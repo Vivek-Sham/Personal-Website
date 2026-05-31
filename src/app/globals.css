@@ -52,7 +52,7 @@
   --popover-foreground: hsl(187, 100%, 9%);
   --card: hsl(40, 90%, 94%);
   --card-foreground: hsl(187, 100%, 14%);
-  --border: hsl(40, 30%, 75%)
+  --border: hsl(40, 30%, 75%);
   --input: hsl(40, 80%, 88%);
   --primary: hsl(187, 100%, 34%);
   --primary-foreground: hsl(0, 0%, 100%);
@@ -101,6 +101,9 @@
   }
 }
 
+html {
+  transition: background-color 2s ease, color 2s ease;
+}
 main {
   @apply p-6 font-sans flex flex-grow flex-col relative overflow-hidden justify-center items-center;
 }

@@ -1,4 +1,10 @@
+import { Metadata } from "next";
 import { Tiles } from "@/components/ui/tiles";
+
+export const metadata: Metadata = {
+  title: "About Me | Vivek Sham",
+  description: "About Page",
+};
 export default function About() {
   return (
     <main>

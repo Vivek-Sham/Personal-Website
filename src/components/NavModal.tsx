@@ -11,6 +11,22 @@ import {
 } from "@/components/ui/animated-modal";
 import { Menu } from "@/assets/icons/Menu";
 
+import { motion } from "framer-motion";
+import { cubicBezier } from "framer-motion";
+const ease = cubicBezier(0.76, 0, 0.24, 1);
+
+const itemVariants = {
+  closed: {
+    opacity: 0,
+    y: 20,
+    transition: { duration: 0.4, ease },
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease },
+  },
+};
 export function NavModal() {
   return (
     <Modal>
@@ -26,28 +42,39 @@ export function NavModal() {
       <ModalBody className="mx-[2rem]  border-input border rounded-md ">
         <ModalContent className="flex justify-center">
           <div className="py-10 flex flex-col justify-center items-center">
-            <ul className="flex flex-col gap-8 items-center text-lg ">
-              <li>
+            <motion.ul
+              className="flex flex-col gap-8 items-center text-lg"
+              initial="closed"
+              animate="open"
+              exit="closed"
+              variants={{
+                open: { transition: { staggerChildren: 0.1 } },
+                closed: {
+                  transition: { staggerChildren: 0.05, staggerDirection: -1 },
+                },
+              }}
+            >
+              <motion.li variants={itemVariants}>
                 <Link href="/">
-                  <Close>Home</Close>
+                  <Close>&lt;/Home&gt;</Close>
                 </Link>
-              </li>
-              <li>
+              </motion.li>
+              <motion.li variants={itemVariants}>
                 <Link href="/about">
-                  <Close>About</Close>
+                  <Close>&lt;/About&gt;</Close>
                 </Link>
-              </li>
-              <li>
+              </motion.li>
+              <motion.li variants={itemVariants}>
                 <Link href="/qualifications">
-                  <Close>Qualifications</Close>
+                  <Close>&lt;/Qualifications&gt;</Close>
                 </Link>
-              </li>
-              <li>
+              </motion.li>
+              <motion.li variants={itemVariants}>
                 <Link href="/projects">
-                  <Close>Projects</Close>
+                  <Close>&lt;/Projects&gt;</Close>
                 </Link>
-              </li>
-            </ul>
+              </motion.li>
+            </motion.ul>
           </div>
         </ModalContent>
       </ModalBody>
